@@ -307,7 +307,7 @@ static int normalize_image_r4g4b4a4(struct gliden64_file *file)
 	data = (uint16_t *)file->data;
 	for (pos = 0; pos < pixels; pos++) {
 		raw = le16toh(data[pos]);
-		r = (raw & 0xf000U) >> 4;
+		r = (raw & 0xf000U) >> 8;
 		r |= r >> 4;
 		g = (raw & 0x0f00U) >> 4;
 		g |= g >> 4;
